@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learning Tracks</title>
+  <meta name="description" content="Choose a learning track: artificial intelligence, or sales enablement. Each track is a set of courses with progress, badges and certification." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css?v=202608151122" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Learning Tracks" />
+  <meta property="og:title" content="Learning Tracks" />
+  <meta property="og:description" content="Choose a learning track: artificial intelligence, or sales enablement. Each track is a set of courses with progress, badges and certification." />
+  <meta property="og:image" content="assets/images/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Learning Tracks" />
+  <meta name="twitter:description" content="Choose a learning track: artificial intelligence, or sales enablement. Each track is a set of courses with progress, badges and certification." />
+  <meta name="twitter:image" content="assets/images/og-card.jpg" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="mark">LT</span>
+        <span>Learning <span class="sub">Tracks</span></span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">Tracks</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="emo">&#129517;</i>Start here</span>
+        <h1>Pick a track.</h1>
+        <p class="lead">
+          Each track is a set of courses that build on each other, with its own
+          progression, badges and certification exam. Work through a track in
+          order, or move between them.
+        </p>
+        <p class="lead">
+          Your progress is stored in this browser and picks up wherever you
+          left off, in either track.
+        </p>
+      </div>
+
+      <aside class="hero-side">
+        <h2><i class="emo">&#9889;</i>Across all tracks</h2>
+        <div class="xp-panel" id="overall-xp"></div>
+        <div style="margin-top:14px;"><span class="streak-chip" id="streak-chip"></span></div>
+        <p class="hero-progress-note" id="overall-note">
+          Finish modules, work the exercises and pass the exams to climb from
+          Getting Started to Across the Board.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main" class="container">
+
+    <div class="status-row">
+      <div>
+        <h2 class="section-label"><i class="emo">&#127891;</i>Your certifications</h2>
+        <div class="cert-grid" id="cert-grid"></div>
+      </div>
+      <div>
+        <h2 class="section-label"><i class="emo">&#127942;</i>Leaderboard</h2>
+        <div class="leaderboard" id="leaderboard"></div>
+      </div>
+    </div>
+
+    <h2 class="section-label"><i class="emo">&#128218;</i>Your tracks</h2>
+    <div class="track-grid" id="track-grid"></div>
+
+    <h2 class="section-label"><i class="emo">&#127942;</i>Your trophy case</h2>
+    <div id="trophy-groups" style="margin-bottom:36px;"></div>
+
+    <div class="callout" style="margin: 8px 0 48px;">
+      <p style="margin:0;">
+        Each track is its own site with its own courses. This page reads the
+        progress each one stores in your browser and summarises it, so the
+        figures above are yours rather than a sample. Nothing is sent anywhere,
+        and there is no account.
+      </p>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 Learning Tracks</span>
+      <span>Course design, writing and front end build by Alyssa Mazziotta.</span>
+    </div>
+  </footer>
+
+  <script src="js/tracks.js?v=202608151122"></script>
+  <script>
+    Tracks.renderTracks(document.getElementById("track-grid"));
+    Tracks.renderXpBar(document.getElementById("overall-xp"), Tracks.totalXp());
+    Tracks.renderStreak(document.getElementById("streak-chip"));
+    Tracks.renderTrophyCase(document.getElementById("trophy-groups"));
+    Tracks.renderCertifications(document.getElementById("cert-grid"));
+    Tracks.renderLeaderboard(document.getElementById("leaderboard"));
+
+    if (Tracks.anyStarted()) {
+      const info = Tracks.levelInfo(Tracks.totalXp());
+      document.getElementById("overall-note").textContent = info.nextAt
+        ? "Keep going to reach " + info.nextName + "."
+        : "Top level reached across every track.";
+    }
+  </script>
+
+  <script src="js/reveal.js?v=202608151122"></script>
+
+</body>
+</html>
